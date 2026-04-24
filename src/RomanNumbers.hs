@@ -1,8 +1,8 @@
 {-|
 Module      : RomanNumbers
 Description : Convert Roman numbers to integers and the other way around.
-Copyright   : STUDENT NAME 1 (ID)
-              STUDENT NAME 2 (ID)
+Copyright   : Beau Pullens (2099993)
+              Jingxuan Zhang (2088746)
 
 RomanNumbers is a module to convert Roman numbers to integers and vice versa. Roman numbers are represented by the characters 'M', 'D', 'C', 'L', 'X', 'V', and 'I'
 
