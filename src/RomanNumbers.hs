@@ -17,7 +17,31 @@ module RomanNumbers
 
 
 -- Implement and document r2i
-r2i rs = 1
+-- |r2i takes a String of Roman numerals and convert into an integer
+r2i :: String -> Int
+r2i rs = sum (map romanValue rs)
+
+-- | converts one Roman numeral character to corresponding interger value, if the character is not a Roman numeral, gives error
+romanValue :: Char -> Int
+romanValue 'I' = 1
+romanValue 'V' = 5
+romanValue 'X' = 10
+romanValue 'L' = 50
+romanValue 'C' = 100
+romanValue 'D' = 500
+romanValue 'M' = 1000
+romanValue c   = error ("Unexpected character; '" ++ [c] ++ "' is not a Roman numeral.")
 
 -- Implement and document i2r
-i2r n  = "I"
+-- | converts one interger to corresponding Roman numeral characters, if the value is negative, gives error
+i2r :: Int -> String
+i2r n
+  | n < 0     = error "There are no negative Roman numbers"
+  | n == 0    = ""
+  | n >= 1000 = 'M' : i2r (n - 1000)
+  | n >= 500  = 'D' : i2r (n - 500)
+  | n >= 100  = 'C' : i2r (n - 100)
+  | n >= 50   = 'L' : i2r (n - 50)
+  | n >= 10   = 'X' : i2r (n - 10)
+  | n >= 5    = 'V' : i2r (n - 5)
+  | otherwise = 'I' : i2r (n - 1)
