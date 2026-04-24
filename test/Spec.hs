@@ -16,6 +16,7 @@ main = hspec $ do
 
       -- Here go your own tests for r2i.
 
+      -- These tests cover many regular cases and the edge case with ""
       it "should convert \"XIV\" to 16" $ do
         r2i "XIV" `shouldBe` (16::Int)
 
@@ -33,11 +34,10 @@ main = hspec $ do
 
       it "should convert \"X\" to 10" $ do
         r2i "X" `shouldBe` (10 :: Int)
-
-
   
     describe "i2r" $ do
 
+      -- These tests cover many regular cases and the edge case with 0
       it "should convert 1 to \"I\"" $ do
         i2r (1::Int) `shouldBe` "I"
       
@@ -65,6 +65,7 @@ main = hspec $ do
 
       -- Here go your own tests for r2i . i2r.
 
+      -- This test is stronger
       it "(forall n : n in N : (r2i . i2r) n == n)" $ property $
         forAll naturals (\n -> (r2i . i2r) n == n)
 
